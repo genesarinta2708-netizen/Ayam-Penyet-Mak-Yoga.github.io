@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ayam Penyet Mak Yoga - Terima Pesanan & Catering</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(180deg, #fff7ed 0%, #ecfdf5 55%, #fff7ed 100%);
+        }
+        .hero-bg {
+            background-image:
+                linear-gradient(135deg, rgba(194, 65, 12, 0.78), rgba(6, 95, 70, 0.78)),
+                url('warung-mak-yoga.jpg'),
+                url('https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        .brand-gradient {
+            background: linear-gradient(135deg, #ea580c 0%, #16a34a 100%);
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 bg-white/95 backdrop-blur-md shadow-sm border-b border-emerald-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center space-x-2.5">
+                    <span class="brand-gradient text-white p-2.5 rounded-xl text-xl font-bold shadow">
+                        <i class="fa-solid fa-drumstick-bite"></i>
+                    </span>
+                    <div>
+                        <span class="font-extrabold text-lg sm:text-xl tracking-tight text-gray-900 block leading-none">
+                            AYAM PENYET <span class="text-orange-600">MAK YOGA</span>
+                        </span>
+                        <span class="text-[11px] font-semibold text-emerald-700">Terima Pesanan & Catering</span>
+                    </div>
+                </a>
+
+                <!-- Menu Desktop -->
+                <div class="hidden md:flex space-x-8 font-medium text-gray-700">
+                    <a href="#beranda" class="hover:text-orange-600 transition">Beranda</a>
+                    <a href="#keunggulan" class="hover:text-emerald-700 transition">Keunggulan</a>
+                    <a href="#menu" class="hover:text-orange-600 transition">Menu</a>
+                    <a href="#lokasi" class="hover:text-emerald-700 transition">Kontak</a>
+                </div>
+
+                <!-- Tombol Keranjang -->
+                <button onclick="toggleCart()" class="relative bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2.5 rounded-full font-semibold shadow-md transition flex items-center gap-2">
+                    <i class="fa-solid fa-basket-shopping"></i>
+                    <span class="hidden sm:inline">Pesanan</span>
+                    <span id="cart-count" class="bg-orange-400 text-gray-950 text-xs font-extrabold px-2 py-0.5 rounded-full">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="beranda" class="hero-bg min-h-screen flex items-center justify-center text-center text-white pt-20 px-4">
+        <div class="max-w-3xl">
+            <span class="inline-block bg-emerald-600/95 text-orange-200 text-xs sm:text-sm font-bold px-4 py-1.5 rounded-full mb-6 uppercase tracking-wider shadow-lg border border-orange-300/40">
+                Bismillah • Terima Pesanan & Terima Catering
+            </span>
+            <h1 class="text-4xl md:text-6xl font-extrabold leading-tight mb-6">
+                Ayam Penyet <span class="text-orange-300">Mak Yoga</span>,<br>
+                Segar & Pedasnya <span class="text-emerald-300">Mantap!</span>
+            </h1>
+            <p class="text-lg md:text-xl text-orange-50/95 mb-8 font-light">
+                Sajian ayam penyet sambal hijau dan sambal belacan, mi ifumie, lauk goreng hangat, lalapan segar, serta aneka es teh dan es jeruk.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#menu" class="bg-orange-500 hover:bg-orange-600 text-white font-bold px-8 py-4 rounded-full text-lg shadow-xl transition transform hover:-translate-y-1">
+                    Lihat & Pesan Menu <i class="fa-solid fa-arrow-down ml-2"></i>
+                </a>
+                <a href="#lokasi" class="bg-emerald-700/80 hover:bg-emerald-700 backdrop-blur-md border border-emerald-300/40 text-white font-semibold px-8 py-4 rounded-full text-lg transition">
+                    Hubungi WA: 0822-7795-0804
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Keunggulan Section -->
+    <section id="keunggulan" class="py-16 bg-gradient-to-r from-orange-100/80 via-emerald-50 to-orange-100/80 border-y border-emerald-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                <div class="p-8 rounded-2xl bg-white/90 border border-orange-200 hover:shadow-lg transition">
+                    <div class="w-16 h-16 bg-emerald-100 text-emerald-700 rounded-full flex items-center justify-center text-3xl mx-auto mb-4">
+                        <i class="fa-solid fa-pepper-hot"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 text-gray-900">Sambal Hijau & Belacan</h3>
+                    <p class="text-gray-600 text-sm">Pilihan sambal hijau segar dan sambal belacan harum yang pas disantap bersama ayam penyet dan lalapan.</p>
+                </div>
+                <div class="p-8 rounded-2xl bg-white/90 border border-emerald-200 hover:shadow-lg transition">
+                    <div class="w-16 h-16 bg-orange-100 text-orange-600 rounded-full flex items-center justify-center text-3xl mx-auto mb-4">
+                        <i class="fa-solid fa-utensils"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 text-gray-900">Menu Lengkap & Catering</h3>
+                    <p class="text-gray-600 text-sm">Tersedia ayam penyet, mi ifumie, tempe & tahu goreng, timun, terong, kol, serta melayani pesanan dan catering.</p>
+                </div>
+                <div class="p-8 rounded-2xl bg-white/90 border border-orange-200 hover:shadow-lg transition">
+                    <div class="w-16 h-16 bg-emerald-100 text-emerald-700 rounded-full flex items-center justify-center text-3xl mx-auto mb-4">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 text-gray-900">Order Langsung ke WA</h3>
+                    <p class="text-gray-600 text-sm">Pilih item di keranjang lalu kirim otomatis ke WhatsApp <b>0822-7795-0804</b>.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+            <span class="inline-block bg-emerald-100 text-emerald-800 text-xs font-bold px-3.5 py-1 rounded-full mb-3">
+                MENU WARUNG
+            </span>
+            <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900 mb-3">
+                Daftar Menu <span class="text-orange-600">Mak</span> <span class="text-emerald-700">Yoga</span>
+            </h2>
+            <p class="text-gray-600">Sesuaikan harga di bagian kode <code class="bg-orange-100 px-1.5 py-0.5 rounded text-orange-900">menus</code> sesuai harga jual terbaru warungmu.</p>
+        </div>
+
+        <!-- Daftar Menu -->
+        <div id="menu-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+    </section>
+
+    <!-- Lokasi & Kontak -->
+    <section id="lokasi" class="py-16 bg-gradient-to-br from-emerald-950 via-gray-900 to-orange-950 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-3xl font-extrabold mb-4">
+                        <span class="text-orange-400">Ayam Penyet</span> <span class="text-emerald-300">Mak Yoga</span>
+                    </h2>
+                    <p class="text-orange-50/80 mb-6">
+                        Melayani pembelian langsung, pesanan antar, maupun catering untuk berbagai acara.
+                    </p>
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-4">
+                            <i class="fa-solid fa-store text-orange-400 text-xl mt-1"></i>
+                            <div>
+                                <h4 class="font-bold">Layanan</h4>
+                                <p class="text-gray-300 text-sm">Terima Pesanan & Terima Catering</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <i class="fa-solid fa-clock text-emerald-400 text-xl mt-1"></i>
+                            <div>
+                                <h4 class="font-bold">Jam Operasional</h4>
+                                <p class="text-gray-300 text-sm">Setiap Hari (Silakan konfirmasi via WA untuk pesanan catering)</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <i class="fa-brands fa-whatsapp text-emerald-400 text-xl mt-1"></i>
+                            <div>
+                                <h4 class="font-bold">HP / WhatsApp</h4>
+                                <p class="text-gray-300 text-sm">0822-7795-0804</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-emerald-400/30 text-center">
+                    <i class="fa-solid fa-mug-hot text-6xl text-orange-400 mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">Siap Terima Pesanan & Catering</h3>
+                    <p class="text-gray-200 text-sm mb-6">
+                        Pesan ayam penyet, mi ifumie, lauk goreng, lalapan, dan aneka es teh atau es jeruk langsung lewat WhatsApp.
+                    </p>
+                    <a href="https://wa.me/6282277950804?text=Halo%20Ayam%20Penyet%20Mak%20Yoga%2C%20saya%20ingin%20bertanya%20mengenai%20menu%20%2F%20pesanan." target="_blank" class="inline-block bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-6 py-3 rounded-full transition shadow-lg">
+                        Chat WhatsApp Sekarang
+                    </a>
+                </div>
+            </div>
+            <div class="border-t border-white/15 mt-12 pt-6 text-center text-gray-300 text-sm">
+                &copy; 2026 Ayam Penyet Mak Yoga • Terima Pesanan & Terima Catering • WA: 0822-7795-0804
+            </div>
+        </div>
+    </section>
+
+    <!-- Sidebar / Modal Keranjang Belanja -->
+    <div id="cart-modal" class="fixed inset-0 bg-black/60 z-50 hidden justify-end">
+        <div class="bg-white w-full max-w-md h-full flex flex-col shadow-2xl">
+            <div class="p-6 border-b flex justify-between items-center brand-gradient text-white">
+                <h3 class="text-xl font-bold"><i class="fa-solid fa-basket-shopping mr-2"></i> Keranjang Pesanan</h3>
+                <button onclick="toggleCart()" class="text-2xl hover:text-orange-200 transition">&times;</button>
+            </div>
+
+            <div id="cart-items" class="p-6 flex-1 overflow-y-auto space-y-4">
+                <p class="text-gray-400 text-center mt-10">Keranjang masih kosong. Yuk pilih menu dulu!</p>
+            </div>
+
+            <div class="p-6 border-t bg-orange-50/70 space-y-4">
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1">Nama Pemesan</label>
+                    <input type="text" id="customer-name" placeholder="Contoh: Rina" class="w-full px-4 py-2 border border-emerald-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1">Catatan (Request Pedas / Catering / Alamat)</label>
+                    <textarea id="customer-note" rows="2" placeholder="Contoh: Sambal pisah, es teh manis 2, antar ke rumah..." class="w-full px-4 py-2 border border-emerald-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white"></textarea>
+                </div>
+                <div class="flex justify-between items-center text-lg font-bold border-t border-orange-200 pt-3">
+                    <span>Total Harga:</span>
+                    <span id="cart-total" class="text-emerald-700">Rp 0</span>
+                </div>
+                <button onclick="checkoutWhatsApp()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl shadow-lg transition flex justify-center items-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-xl"></i> Pesan ke 0822-7795-0804
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Nomor WA Mak Yoga (format internasional tanpa 0 di depan)
+        const WHATSAPP_NUMBER = "6282277950804";
+
+        // Daftar Menu (silakan sesuaikan harga sesuai warung)
+        const menus = [
+            {
+                id: 1,
+                name: "Ayam Penyet Sambal Hijau",
+                price: 13000,
+                category: "Ayam Penyet",
+                badgeColor: "bg-emerald-600",
+                desc: "Ayam penyet gurih disajikan dengan sambal cabai hijau segar yang pedas nikmat.",
+                img: "https://i.gojekapi.com/darkroom/gofood-indonesia/v2/images/uploads/69ba8272-a7b1-4e4d-b7af-2d3b6669faf0_Go-Food-Merchant_20250528_182515.jpeg"
+            },
+            {
+                id: 2,
+                name: "Ayam Penyet Sambal Terasi",
+                price: 13000,
+                category: "Ayam Penyet",
+                badgeColor: "bg-orange-600",
+                desc: "Ayam penyet renyah gurih dipadukan sambal terasi khas yang harum dan nampol.",
+                img: "https://buckets.sasa.co.id/v1/AUTH_Assets/Assets/p/website/medias/page_medias/Resep_Ayam_Penyet.jpeg"
+            },
+            {
+                id: 3,
+                name: "Ifumie",
+                price: 10000,
+                category: "Mie",
+                badgeColor: "bg-orange-600",
+                desc: "Mi goreng dengan kuah kental gurih hangat dengan isian sedap.",
+                img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTr2oNGtFdqG9NKLf8X4Lwv3Q2XL7_oc40YD3ZMfnUfRfsahWRj4sZuMsxS&s=10"
+            },
+            {
+                id: 4,
+                name: "Tempe Goreng",
+                price: 5000,
+                category: "Lauk Goreng",
+                badgeColor: "bg-emerald-600",
+                desc: "Tempe pilihan digoreng hangat, gurih di luar dan lembut di dalam.",
+                img: "https://media.indozone.id/crop/photo/indizone/2023/02/24/M7skNZq/wow-inilah-manfaat-dibalik-lezatnya-tempe-menurut-pakar-ahli-gizi31.jpg"
+            },
+            {
+                id: 5,
+                name: "Tahu Goreng",
+                price: 5000,
+                category: "Lauk Goreng",
+                badgeColor: "bg-emerald-600",
+                desc: "Tahu goreng hangat yang pas sebagai pelengkap aneka sambal dan penyetan.",
+                img: "https://cdn.yummy.co.id/content-images/images/20230615/Vt8thodwNC8OS6t5OdV7uby9zgeUduYF-31363836383337363639d41d8cd98f00b204e9800998ecf8427e.jpg?x-oss-process=image/resize,w_388,h_388,m_fixed,x-oss-process=image/format,webp"
+            },
+            {
+                id: 6,
+                name: "Lalapan Timun, Terong & Kol",
+                price: 5000,
+                category: "Lalapan",
+                badgeColor: "bg-emerald-700",
+                desc: "Paket lalapan segar timun, terong, dan kol untuk menyeimbangkan rasa pedas sambal.",
+                img: "https://cdn-jpr.jawapos.com/images/5/2023/11/04/lalapan-479918498.jpg"
+            },
+            {
+                id: 7,
+                name: "Es Teh Hijau",
+                price: 5000,
+                category: "Minuman",
+                badgeColor: "bg-emerald-600",
+                desc: "Teh hijau dingin yang ringan dan menyegarkan.",
+                img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTnogwHHJWd7wBsWi4WjhWh0OJLFYvTPuAF6zPS3cRcr4ZRLzWOlA9w11k&s=10"
+            },
+            {
+                id: 8,
+                name: "Es Teh Manis",
+                price: 5000,
+                category: "Minuman",
+                badgeColor: "bg-orange-600",
+                desc: "Es teh manis klasik yang pas menemani makan.",
+                img: "https://images.unsplash.com/photo-1499638673689-79a0b5115d87?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 9,
+                name: "Lemon Tea",
+                price: 6000,
+                category: "Minuman",
+                badgeColor: "bg-emerald-600",
+                desc: "Perpaduan teh dingin dan kesegaran lemon yang pas melepas dahaga.",
+                img: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 10,
+                name: "Es Jeruk",
+                price: 5000,
+                category: "Minuman",
+                badgeColor: "bg-orange-600",
+                desc: "Es jeruk segar dengan rasa manis asam yang menyegarkan.",
+                img: "https://images.unsplash.com/photo-1613478223719-2ab802602423?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+            }
+        ];
+
+        let cart = [];
+
+        function formatRupiah(angka) {
+            return 'Rp ' + angka.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+        }
+
+        function renderMenus() {
+            const container = document.getElementById('menu-container');
+            container.innerHTML = menus.map(item => `
+                <div class="bg-white/95 rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition duration-300 border border-emerald-100 flex flex-col">
+                    <div class="relative">
+                        <img src="${item.img}" alt="${item.name}" class="w-full h-48 object-cover">
+                        <span class="absolute top-3 left-3 ${item.badgeColor} text-white text-xs font-bold px-3 py-1 rounded-full shadow">
+                            ${item.category}
+                        </span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-lg font-bold text-gray-900 mb-1.5">${item.name}</h3>
+                            <p class="text-gray-600 text-sm mb-4">${item.desc}</p>
+                        </div>
+                        <div class="flex items-center justify-between pt-4 border-t border-orange-100">
+                            <span class="text-base font-extrabold text-orange-600">${formatRupiah(item.price)}</span>
+                            <button onclick="addToCart(${item.id})" class="bg-emerald-600 hover:bg-orange-600 text-white text-sm font-semibold px-4 py-2 rounded-full transition">
+                                <i class="fa-solid fa-plus mr-1"></i> Tambah
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function addToCart(id) {
+            const product = menus.find(m => m.id === id);
+            const existing = cart.find(c => c.id === id);
+            if (existing) {
+                existing.qty++;
+            } else {
+                cart.push({ ...product, qty: 1 });
+            }
+            updateCartUI();
+        }
+
+        function changeQty(id, delta) {
+            const item = cart.find(c => c.id === id);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) {
+                cart = cart.filter(c => c.id !== id);
+            }
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const countEl = document.getElementById('cart-count');
+            const itemsEl = document.getElementById('cart-items');
+            const totalEl = document.getElementById('cart-total');
+
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            countEl.textContent = totalQty;
+            totalEl.textContent = formatRupiah(totalPrice);
+
+            if (cart.length === 0) {
+                itemsEl.innerHTML = `<p class="text-gray-400 text-center mt-10">Keranjang masih kosong. Yuk pilih menu dulu!</p>`;
+                return;
+            }
+
+            itemsEl.innerHTML = cart.map(item => `
+                <div class="flex justify-between items-center bg-orange-50/60 p-3 rounded-xl border border-emerald-100">
+                    <div>
+                        <h4 class="font-bold text-sm text-gray-800">${item.name}</h4>
+                        <span class="text-emerald-700 text-xs font-semibold">${formatRupiah(item.price)}</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="changeQty(${item.id}, -1)" class="w-7 h-7 bg-orange-100 hover:bg-orange-200 text-gray-800 rounded-full font-bold">-</button>
+                        <span class="font-bold text-sm w-5 text-center">${item.qty}</span>
+                        <button onclick="changeQty(${item.id}, 1)" class="w-7 h-7 bg-emerald-600 hover:bg-emerald-700 text-white rounded-full font-bold">+</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleCart() {
+            const modal = document.getElementById('cart-modal');
+            modal.classList.toggle('hidden');
+            modal.classList.toggle('flex');
+        }
+
+        function checkoutWhatsApp() {
+            if (cart.length === 0) {
+                alert("Keranjang masih kosong! Silakan pilih menu terlebih dahulu.");
+                return;
+            }
+            const name = document.getElementById('customer-name').value.trim() || "Pelanggan";
+            const note = document.getElementById('customer-note').value.trim() || "-";
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            let message = `Halo Ayam Penyet Mak Yoga (0822-7795-0804), saya mau pesan:\n\n`;
+            cart.forEach(item => {
+                message += `- ${item.name} (${item.qty}x) = ${formatRupiah(item.price * item.qty)}\n`;
+            });
+            message += `\n*Total: ${formatRupiah(totalPrice)}*\n`;
+            message += `Nama: ${name}\n`;
+            message += `Catatan: ${note}`;
+
+            const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+        }
+
+        renderMenus();
+    </script>
+</body>
+</html>
